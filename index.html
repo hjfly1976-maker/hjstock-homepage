@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hjstock | 대표가 직접 고른 종목 추천</title>
+<meta name="description" content="hjstock 추천 앱에서 매수·매도·관망 의견과 코멘트를 실시간으로 받아보세요. 새 추천은 푸시 알림으로 알려드립니다.">
+<meta property="og:title" content="hjstock | 대표가 직접 고른 종목 추천">
+<meta property="og:description" content="매수·매도·관망 의견과 코멘트를 실시간으로 받아보세요.">
+<meta property="og:url" content="https://hjstock.co.kr">
+<meta name="theme-color" content="#0B1B3A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1B3A'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='900' font-size='28' fill='white' text-anchor='middle'%3Ehj%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+html{scroll-behavior:smooth}
+a{color:#1F5BE0}a:hover{color:#163F9E}
+@media (max-width:600px){
+  .hero-title{font-size:36px !important}
+  h2{font-size:30px !important}
+  section{padding-top:64px !important;padding-bottom:64px !important}
+}
+</style>
+</head>
+<body>
+<div style="font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; color: #0B1B3A; background: #F4F6FA; word-break: keep-all">
+
+<!-- Header -->
+<header style="background: #0B1B3A; border-bottom: 1px solid #1C2E55">
+<div style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#top" style="display: flex; flex-direction: column; gap: 5px; text-decoration: none">
+<span style="font-size: 28px; font-weight: 900; color: #FFFFFF; letter-spacing: -0.5px; line-height: 1">hjstock</span>
+<span aria-hidden="true" style="display: block; width: 100%; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #1E4FD8, #5AA9FF)"></span>
+</a>
+<nav aria-label="주요 메뉴" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px">
+<a href="#service" style="color: #C9D4EC; text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 12px">서비스</a>
+<a href="#how" style="color: #C9D4EC; text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 12px">이용 방법</a>
+<a href="#contact" style="color: #C9D4EC; text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 12px">문의</a>
+<a href="https://hjstock-pwa-bhzv.vercel.app" style="background: #5AA9FF; color: #0B1B3A; text-decoration: none; font-size: 15px; font-weight: 700; padding: 12px 20px; border-radius: 8px">앱 설치하기</a>
+</nav>
+</div>
+</header>
+
+<!-- Hero -->
+<section id="top" style="background: #0B1B3A; color: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 104px; display: flex; flex-wrap: wrap; align-items: center; gap: 64px">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<span style="align-self: flex-start; font-size: 14px; font-weight: 500; color: #9FC2FF; border: 1px solid #2B4479; border-radius: 999px; padding: 8px 14px">국내 주식 정보 · 종목 추천</span>
+<h1 class="hero-title" style="margin: 0; font-size: 52px; line-height: 1.25; font-weight: 900; letter-spacing: -1px">대표가 직접 고른 종목,<br>폰으로 바로 받아보세요</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.7; color: #C9D4EC; max-width: 540px">hjstock 추천 앱에서 매수·매도·관망 의견과 코멘트를 실시간으로 받아볼 수 있습니다. 앱을 꺼놔도 새 추천이 올라오면 푸시 알림으로 알려드립니다.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="https://hjstock-pwa-bhzv.vercel.app" style="background: #5AA9FF; color: #0B1B3A; text-decoration: none; font-size: 17px; font-weight: 700; padding: 16px 28px; border-radius: 10px">추천 앱 무료로 시작하기</a>
+<a href="#service" style="color: #FFFFFF; text-decoration: none; font-size: 17px; font-weight: 500; padding: 15px 26px; border-radius: 10px; border: 1px solid #3A5590">서비스 알아보기</a>
+</div>
+<p style="margin: 0; font-size: 14px; color: #9AA9C9">앱 주소 · <span style="font-family: 'IBM Plex Mono', monospace">hjstock-pwa-bhzv.vercel.app</span></p>
+</div>
+
+<!-- App preview -->
+<div style="flex: 1 1 360px; min-width: 0; display: flex; justify-content: center">
+<div style="width: 100%; max-width: 380px; background: #FFFFFF; color: #0B1B3A; border-radius: 28px; padding: 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.35); display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 4px 4px 10px; border-bottom: 1px solid #E3E8F2">
+<span style="font-size: 18px; font-weight: 900">hjstock 추천</span>
+<span style="font-size: 12px; color: #5A6785">앱 화면 예시</span>
+</div>
+
+<div style="background: #F4F6FA; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="font-size: 16px; font-weight: 700">종목명</span>
+<span style="font-size: 13px; font-weight: 700; color: #FFFFFF; background: #D93A3F; border-radius: 6px; padding: 3px 8px">매수</span>
+<span style="font-size: 13px; font-weight: 700; color: #B98A00">new</span>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #3B4866">추천 코멘트가 이곳에 표시됩니다</p>
+</div>
+
+<div style="background: #F4F6FA; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="font-size: 16px; font-weight: 700">종목명</span>
+<span style="font-size: 13px; font-weight: 700; color: #FFFFFF; background: #5A6785; border-radius: 6px; padding: 3px 8px">관망</span>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #3B4866">추천 코멘트가 이곳에 표시됩니다</p>
+</div>
+
+<div style="background: #F4F6FA; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="font-size: 16px; font-weight: 700">종목명</span>
+<span style="font-size: 13px; font-weight: 700; color: #FFFFFF; background: #1F5BE0; border-radius: 6px; padding: 3px 8px">매도</span>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #3B4866">추천 코멘트가 이곳에 표시됩니다</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Services -->
+<section id="service" style="padding: 96px 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 640px">
+<span style="font-size: 15px; font-weight: 700; color: #1F5BE0">SERVICE</span>
+<h2 style="margin: 0; font-size: 38px; line-height: 1.3; font-weight: 900; letter-spacing: -0.5px">hjstock에서 받을 수 있는 것</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
+<div style="background: #FFFFFF; border: 1px solid #E3E8F2; border-radius: 18px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1F5BE0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+<h3 style="margin: 0; font-size: 22px; font-weight: 700">실시간 종목 추천</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #4A5878">종목명과 매수·매도·관망 의견, 짧은 코멘트를 메신저처럼 바로 전달합니다. 가장 최근 추천에는 new 표시가 붙습니다.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E3E8F2; border-radius: 18px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1F5BE0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+<h3 style="margin: 0; font-size: 22px; font-weight: 700">푸시 알림</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #4A5878">앱을 꺼둬도 새 추천이 올라오면 휴대폰으로 알림이 갑니다. 장중에 화면을 계속 지켜보지 않아도 됩니다.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E3E8F2; border-radius: 18px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1F5BE0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M7 14l4-4 3 3 6-6"></path></svg>
+<h3 style="margin: 0; font-size: 22px; font-weight: 700">시장 분석 리포트</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #4A5878">자체 분석으로 걸러낸 종목과 시장 흐름을 정리해 공유합니다.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- How it works -->
+<section id="how" style="background: #FFFFFF; padding: 96px 24px; border-top: 1px solid #E3E8F2; border-bottom: 1px solid #E3E8F2">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 640px">
+<span style="font-size: 15px; font-weight: 700; color: #1F5BE0">HOW TO</span>
+<h2 style="margin: 0; font-size: 38px; line-height: 1.3; font-weight: 900; letter-spacing: -0.5px">설치는 1분이면 끝납니다</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #4A5878">앱스토어를 거치지 않고, 인터넷 주소로 바로 설치하는 방식입니다.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 28px; border-radius: 18px; background: #F4F6FA">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 600; color: #1F5BE0">STEP 01</span>
+<h3 style="margin: 0; font-size: 21px; font-weight: 700">앱 주소로 접속</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #4A5878">휴대폰 브라우저에서 hjstock-pwa-bhzv.vercel.app 에 들어갑니다.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 28px; border-radius: 18px; background: #F4F6FA">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 600; color: #1F5BE0">STEP 02</span>
+<h3 style="margin: 0; font-size: 21px; font-weight: 700">홈 화면에 추가</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #4A5878">공유 메뉴에서 ‘홈 화면에 추가’를 누르면 일반 앱처럼 아이콘이 생깁니다.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 28px; border-radius: 18px; background: #F4F6FA">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 600; color: #1F5BE0">STEP 03</span>
+<h3 style="margin: 0; font-size: 21px; font-weight: 700">닉네임 등록 · 알림 허용</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #4A5878">닉네임을 정하고 알림을 허용하면 새 추천을 바로 받아볼 수 있습니다.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Contact / CTA -->
+<section id="contact" style="background: #0B1B3A; color: #FFFFFF; padding: 96px 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 40px; line-height: 1.3; font-weight: 900; letter-spacing: -0.5px">지금 hjstock 추천을<br>받아보세요</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #C9D4EC">서비스 문의 · 제휴 · 리포트 요청은 이메일로 연락 주세요.</p>
+<p style="margin: 0; font-size: 16px; color: #C9D4EC">대표 김현진 · <a href="mailto:hjfly@hanmail.net" style="color: #FFFFFF; font-weight: 700">hjfly@hanmail.net</a></p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="https://hjstock-pwa-bhzv.vercel.app" style="background: #5AA9FF; color: #0B1B3A; text-decoration: none; font-size: 17px; font-weight: 700; padding: 16px 28px; border-radius: 10px">추천 앱 설치하기</a>
+<a href="mailto:hjfly@hanmail.net" style="color: #FFFFFF; text-decoration: none; font-size: 17px; font-weight: 500; padding: 15px 26px; border-radius: 10px; border: 1px solid #3A5590">이메일 문의</a>
+</div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer style="background: #071230; color: #9AA9C9; padding: 48px 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; font-size: 13px; line-height: 1.8">
+<span style="font-size: 20px; font-weight: 900; color: #FFFFFF">hjstock</span>
+<p style="margin: 0">대표 김현진 · 이메일 hjfly@hanmail.net</p>
+<p style="margin: 0; max-width: 900px">hjstock에서 제공하는 정보는 투자 판단을 위한 참고 자료이며, 수익을 보장하지 않습니다. 투자에 대한 최종 결정과 그 결과에 대한 책임은 투자자 본인에게 있습니다.</p>
+<p style="margin: 0">© hjstock.co.kr</p>
+</div>
+</footer>
+
+</div>
+</body>
+</html>
