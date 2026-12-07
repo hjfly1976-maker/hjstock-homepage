@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>hjstock | 대표가 직접 고른 종목</title>
-<meta name="description" content="hjstock 추천 앱, 주식 시황, 매매 공부 자료를 한곳에서 보세요.">
+<meta name="description" content="hjstock 추천 앱과 매매 공부 자료실을 한곳에서 보세요.">
 <meta name="theme-color" content="#0B1B3A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1B3A'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='900' font-size='28' fill='white' text-anchor='middle'%3Ehj%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -69,9 +69,6 @@ header{background:var(--navy);position:sticky;top:0;z-index:5;border-bottom:1px 
 </div></section>
 
 <div class="in"><nav class="grid" aria-label="메뉴">
-<a class="card" href="#market">
-<span class="ic" style="background:#FDECEC"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C8343A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 6-6"/></svg></span>
-<b>주식 시황</b><span id="c-market">매일 장 흐름 정리</span></a>
 <a class="card" href="#study">
 <span class="ic" style="background:#E7EEFC"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F5BE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
 <b>매매 공부</b><span id="c-study">매매법 · 차트 공부</span></a>
@@ -107,15 +104,12 @@ header{background:var(--navy);position:sticky;top:0;z-index:5;border-bottom:1px 
 .btn.line{background:#fff;color:var(--navy);border:1px solid #C9D3E6}
 </style>
 
-<!-- 자료실 (주식 시황 / 매매 공부 / 전체) -->
+<!-- 자료실 -->
 <style>
 .tools{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
 .search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #C9D3E6;border-radius:12px;padding:0 14px;height:48px}
 .search input{flex:1;border:0;outline:0;font:inherit;font-size:16px;background:transparent;color:var(--ink)}
 .search:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px #D6E3FD}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
-.chips button{flex:none;border:1px solid #D5DCEA;background:#fff;color:#3B4866;border-radius:999px;padding:8px 16px;font-size:15px;cursor:pointer;min-height:40px}
-.chips button.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
 .count{font-size:14px;color:var(--mute);margin:4px 2px 0}
 .day{margin:18px 2px 8px;font-size:14px;font-weight:700;color:var(--mute)}
 .rows{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -134,14 +128,11 @@ header{background:var(--navy);position:sticky;top:0;z-index:5;border-bottom:1px 
 <section class="sub"><div class="in">
 <a class="back" href="#home">← 홈</a>
 <h2 id="libTitle">자료실</h2>
-<p id="libDesc">유튜브 영상의 핵심 내용을 글과 PDF로 정리했습니다.</p>
+<p id="libDesc">유튜브 영상으로 다룬 매매법과 차트 공부를 글과 PDF로 정리했습니다.</p>
 </div></section>
 <div class="in page">
 <div class="tools">
 <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6A7794" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="제목으로 찾기 (예: 눌림목)" autocomplete="off"></label>
-<div class="chips" id="chips">
-<button data-c="all">전체</button><button data-c="market">주식 시황</button><button data-c="study">매매 공부</button>
-</div>
 <div class="count" id="count"></div>
 </div>
 <div id="list"></div>
@@ -210,7 +201,7 @@ header{background:var(--navy);position:sticky;top:0;z-index:5;border-bottom:1px 
 <div class="pr"><div><small>매매 방식</small><b>데이트레이딩</b></div><div><small>판단 근거</small><b>기술적 분석</b></div><div><small>최우선 원칙</small><b>리스크 관리</b></div></div>
 <div class="box"><h3>실시간 종목 추천</h3><p>종목명과 매수·매도·관망 의견, 짧은 코멘트를 메신저처럼 바로 전달합니다. 가장 최근 추천에는 new 표시가 붙습니다.</p></div>
 <div class="box"><h3>푸시 알림</h3><p>앱을 꺼둬도 새 추천이 올라오면 휴대폰으로 알림이 갑니다. 장중에 화면을 계속 지켜보지 않아도 됩니다.</p></div>
-<div class="box"><h3>시황과 매매 공부</h3><p>유튜브 영상의 핵심을 글과 PDF로 정리해 자료실에 올립니다. <a href="#library">자료실 가기 →</a></p></div>
+<div class="box"><h3>매매 공부 자료실</h3><p>유튜브 영상으로 다룬 매매법과 차트 공부를 글과 PDF로 정리해 올립니다. <a href="#library">자료실 가기 →</a></p></div>
 </div>
 </main>
 
@@ -261,14 +252,12 @@ const H = {apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY};
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const PAGE = 20;
-const catName = c => c === 'market' ? '주식 시황' : '매매 공부';
-const tagCls = c => 'tag' + (c === 'market' ? ' mk' : '');
 const dot = d => String(d).replace(/-/g, '.');
 const pdfUrl = p => SB_URL + '/storage/v1/object/public/library/' + p.pdf_path.split('/').map(encodeURIComponent).join('/') + '?download=' + encodeURIComponent(p.pdf_name || 'hjstock.pdf');
 const safeUrl = u => /^https:\/\//i.test(u || '') ? u : '';
 
 let posts = null, loadErr = false;
-let cat = 'all', shown = PAGE, q = '', lastList = 'library';
+let shown = PAGE, q = '', lastList = 'library';
 
 async function api(path) {
   const r = await fetch(SB_URL + '/rest/v1/' + path, {headers: H});
@@ -281,25 +270,21 @@ async function loadPosts() {
   } catch (e) { posts = []; loadErr = true; }
   homeCards();
   const h = (location.hash || '').slice(1);
-  if (h in catOf) renderList();
+  if (libRoutes.includes(h)) renderList();
 }
 
 function homeCards() {
-  const lm = posts.find(p => p.category === 'market');
-  const ls = posts.find(p => p.category === 'study');
-  $('c-market').innerHTML = lm ? '<span class="new">최신</span> ' + esc(dot(lm.post_date).slice(5).replace('.', '/')) : '매일 장 흐름 정리';
-  $('c-study').textContent = ls ? ls.title : '매매법 · 차트 공부';
   $('c-lib').textContent = posts.length ? '글 ' + posts.length + '개 · PDF 받기' : 'PDF 내려받기';
+  $('c-study').textContent = posts.length ? posts[0].title : '매매법 · 차트 공부';
 }
 
 const dlIcon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>';
 
 function renderList() {
-  document.querySelectorAll('#chips button').forEach(b => b.classList.toggle('on', b.dataset.c === cat));
   if (posts === null) { $('list').innerHTML = '<div class="empty">글을 불러오는 중이에요…</div>'; $('count').textContent = ''; $('more').hidden = true; return; }
   if (loadErr) { $('list').innerHTML = '<div class="empty">글을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</div>'; $('count').textContent = ''; $('more').hidden = true; return; }
   const words = q.trim().toLowerCase();
-  const items = posts.filter(p => (cat === 'all' || p.category === cat) && (!words || p.title.toLowerCase().includes(words)));
+  const items = posts.filter(p => (!words || p.title.toLowerCase().includes(words)));
   $('count').textContent = '글 ' + items.length + '개';
   let html = '', curDay = '', open = false;
   for (const p of items.slice(0, shown)) {
@@ -309,7 +294,7 @@ function renderList() {
       html += '<div class="day">' + Number(mo) + '월 ' + Number(d) + '일</div><div class="rows">';
       curDay = p.post_date; open = true;
     }
-    html += '<div class="row"><a class="t" href="#post-' + p.id + '"><span class="' + tagCls(p.category) + '">' + catName(p.category) + '</span><b>' + esc(p.title) + '</b></a>'
+    html += '<div class="row"><a class="t" href="#post-' + p.id + '"><b>' + esc(p.title) + '</b></a>'
       + (p.pdf_path ? '<a class="pdf" href="' + esc(pdfUrl(p)) + '" aria-label="PDF 받기">' + dlIcon + '</a>' : '') + '</div>';
   }
   if (open) html += '</div>';
@@ -342,7 +327,7 @@ async function renderPost(id) {
   if (!p) { $('post').innerHTML = '<div class="empty">글을 찾을 수 없어요. <a href="#library">자료실로 가기</a></div>'; return; }
   const yt = safeUrl(p.youtube_url);
   const sum = (p.summary || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
-  $('post').innerHTML = '<div class="meta"><span class="' + tagCls(p.category) + '">' + catName(p.category) + '</span><span>' + esc(dot(p.post_date)) + '</span><span>· 대표 김현진</span></div>'
+  $('post').innerHTML = '<div class="meta"><span>' + esc(dot(p.post_date)) + '</span><span>· 대표 김현진</span></div>'
     + '<h1>' + esc(p.title) + '</h1>'
     + ((yt || p.pdf_path) ? '<div class="acts">' + (yt ? '<a class="btn line" href="' + esc(yt) + '" target="_blank" rel="noopener">▶ 유튜브 영상 보기</a>' : '') + (p.pdf_path ? '<a class="btn line" href="' + esc(pdfUrl(p)) + '">' + dlIcon + 'PDF 받기</a>' : '') + '</div>' : '')
     + (sum.length ? '<div class="sum"><b>핵심 요약</b><ol>' + sum.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol></div>' : '')
@@ -352,28 +337,25 @@ async function renderPost(id) {
   document.title = p.title + ' | hjstock';
 }
 
-const titles = {library:['자료실','유튜브 영상의 핵심 내용을 글과 PDF로 정리했습니다.'], market:['주식 시황','매일 장 흐름을 영상과 글로 정리합니다.'], study:['매매 공부','매매법과 차트 보는 법을 정리합니다.']};
-const catOf = {library:'all', market:'market', study:'study'};
+const libRoutes = ['library','market','study'];
 
 function route() {
   const h = (location.hash || '#home').slice(1);
   const views = ['home','library','post','about','how','contact'];
   let v = h;
   if (/^post-\d+$/.test(h)) v = 'post';
-  else if (h in catOf) v = 'library';
+  else if (libRoutes.includes(h)) v = 'library';
   else if (!views.includes(h)) v = 'home';
   views.forEach(x => $('v-' + x).hidden = x !== v);
   if (v !== 'post') document.title = 'hjstock | 대표가 직접 고른 종목';
-  if (h in catOf) {
-    lastList = h; cat = catOf[h]; shown = PAGE; q = ''; $('q').value = '';
-    $('libTitle').textContent = titles[h][0]; $('libDesc').textContent = titles[h][1];
+  if (libRoutes.includes(h)) {
+    lastList = 'library'; shown = PAGE; q = ''; $('q').value = '';
     renderList();
   }
   if (v === 'post') renderPost(h.slice(5));
   window.scrollTo(0, 0);
 }
 
-$('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cat = b.dataset.c; shown = PAGE; renderList(); });
 $('q').addEventListener('input', e => { q = e.target.value; shown = PAGE; renderList(); });
 $('more').addEventListener('click', () => { shown += PAGE; renderList(); });
 

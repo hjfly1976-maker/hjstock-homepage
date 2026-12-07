@@ -109,12 +109,11 @@ textarea.inp{line-height:1.7;resize:vertical}
 <main id="v-write" hidden><div class="in wr">
 <h1 id="wTitle">새 글 쓰기</h1>
 <form id="wForm" novalidate>
-<div class="f"><label>분류</label><div class="seg" id="seg"><button type="button" data-c="market">주식 시황</button><button type="button" data-c="study">매매 공부</button></div></div>
 <div class="two">
 <div class="f"><label for="wDate">날짜</label><input class="inp" id="wDate" type="date"></div>
 <div class="f"><label for="wYt">유튜브 링크 <small>(선택)</small></label><input class="inp" id="wYt" type="url" inputmode="url" placeholder="https://youtu.be/..."></div>
 </div>
-<div class="f"><label for="wT">제목</label><input class="inp" id="wT" placeholder="예: 거래량으로 가려내는 진짜 돌파와 가짜 돌파"><small id="tHint"></small></div>
+<div class="f"><label for="wT">제목</label><input class="inp" id="wT" placeholder="예: 거래량으로 가려내는 진짜 돌파와 가짜 돌파"></div>
 <div class="f"><label for="wS">핵심 요약</label><textarea class="inp" id="wS" rows="4" placeholder="한 줄에 하나씩 적어 주세요 (3줄 정도)"></textarea></div>
 <div class="f"><label for="wB">본문</label><textarea class="inp" id="wB" rows="10" placeholder="정리한 내용을 붙여 넣어 주세요"></textarea>
 <div class="help">줄 맨 앞에 <code>##</code>를 붙이면 소제목, <code>-</code>를 붙이면 점 목록이 돼요.<br>예) <code>## 1. 진짜 돌파의 신호</code> · <code>- 거래량이 평소보다 많다</code></div></div>
@@ -156,7 +155,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp
 const pad = n => String(n).padStart(2, '0');
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); };
 
-let loggedIn = false, posts = [], editing = null, cat = 'market';
+let loggedIn = false, posts = [], editing = null;
 let newFile = null, keepPdf = null; // keepPdf: {path,name} of the post being edited, or null if removed
 let busy = false;
 
@@ -176,25 +175,11 @@ async function loadPosts(){
 function renderList(){
   $('cnt').textContent = '올린 글 ' + posts.length + '개';
   $('rows').innerHTML = posts.length ? posts.map(p =>
-    '<div class="row"><div class="t"><div class="m"><span class="tag' + (p.category==='market'?' mk':'') + '">' + (p.category==='market'?'주식 시황':'매매 공부') + '</span>' + esc(p.post_date.replace(/-/g,'.')) + (p.pdf_path ? ' · PDF 있음' : ' · <span class="nopdf">PDF 없음</span>') + '</div><b>' + esc(p.title) + '</b></div>'
+    '<div class="row"><div class="t"><div class="m">' + esc(p.post_date.replace(/-/g,'.')) + (p.pdf_path ? ' · PDF 있음' : ' · <span class="nopdf">PDF 없음</span>') + '</div><b>' + esc(p.title) + '</b></div>'
     + '<div class="a"><button class="btn line" data-e="' + p.id + '">수정</button><button class="btn danger" data-d="' + p.id + '">삭제</button></div></div>'
   ).join('') : '<div class="empty">아직 올린 글이 없어요. 오른쪽 위 ‘새 글 쓰기’를 눌러 주세요.</div>';
 }
 
-function setCat(c){
-  cat = c;
-  document.querySelectorAll('#seg button').forEach(b => b.classList.toggle('on', b.dataset.c === c));
-  titleHint();
-}
-function titleHint(){
-  const d = $('wDate').value;
-  if (cat === 'market' && d) {
-    const [, m, day] = d.split('-');
-    const t = '[' + Number(m) + '월 ' + Number(day) + '일 주식시황] 요점 정리';
-    $('tHint').innerHTML = '추천 제목: <a href="#" id="useT">' + esc(t) + '</a> (누르면 채워져요)';
-    $('useT').onclick = e => { e.preventDefault(); $('wT').value = t; };
-  } else $('tHint').textContent = '';
-}
 function showFile(){
   const name = newFile ? newFile.name : (keepPdf ? keepPdf.name : '');
   $('fileBox').classList.toggle('has', !!name);
@@ -215,7 +200,6 @@ function openWrite(p){
   newFile = null; keepPdf = p && p.pdf_path ? {path:p.pdf_path, name:p.pdf_name} : null;
   showFile();
   $('wErr').hidden = true;
-  setCat(p ? p.category : 'market');
 }
 
 async function route(){
@@ -260,8 +244,6 @@ $('loginForm').addEventListener('submit', async e => {
   afterLogin();
 });
 $('logout').addEventListener('click', async () => { await sb.auth.signOut(); loggedIn = false; posts = []; location.hash = '#login'; route(); });
-$('seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setCat(b.dataset.c); });
-$('wDate').addEventListener('change', titleHint);
 $('wF').addEventListener('change', e => {
   const f = e.target.files[0]; if (!f) return;
   const isPdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
@@ -295,7 +277,7 @@ $('wForm').addEventListener('submit', async e => {
       if (error) throw new Error('PDF를 올리지 못했어요');
       pdf_path = uploaded; pdf_name = newFile.name;
     }
-    const row = {category: cat, post_date: $('wDate').value || today(), title, youtube_url: yt || null, summary: $('wS').value.trim() || null, body: $('wB').value.trim() || null, pdf_path, pdf_name};
+    const row = {category: 'study', post_date: $('wDate').value || today(), title, youtube_url: yt || null, summary: $('wS').value.trim() || null, body: $('wB').value.trim() || null, pdf_path, pdf_name};
     const q = editing ? sb.from('library_posts').update(row).eq('id', editing) : sb.from('library_posts').insert(row);
     const { error } = await q;
     if (error) throw new Error('글을 저장하지 못했어요');
