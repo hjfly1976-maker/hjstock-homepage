@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>hjstock 관리자</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.1/dist/umd/supabase.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* hjstock 관리자 — 대표만 로그인해서 자료실 글을 쓰고 고치는 화면. 휴대폰 한 손 사용 기준 */
+:root{--navy:#0B1B3A;--line:#E3E8F2;--bg:#F4F6FA;--ink:#0B1B3A;--sub:#4A5878;--mute:#6A7794;--blue:#1F5BE0;--sky:#5AA9FF;--red:#C8343A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+.in{max-width:720px;margin:0 auto;padding:0 18px}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;font-size:16px;font-weight:700;text-decoration:none;border-radius:12px;padding:10px 18px;cursor:pointer;border:0}
+.btn.pri{background:var(--navy);color:#fff}.btn.sky{background:var(--sky);color:var(--navy)}.btn.line{background:#fff;color:var(--navy);border:1px solid #C9D3E6}.btn.danger{background:#fff;color:var(--red);border:1px solid #F1C6C8}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.note{background:#FFF6D9;border-bottom:1px solid #F0DFA6;color:#6B5200;font-size:13.5px;line-height:1.6;padding:9px 0}
+header{background:var(--navy);border-bottom:1px solid #1C2E55}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;height:60px}
+.logo{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none}
+.logo b{font-size:22px;font-weight:900;letter-spacing:-.5px}
+.logo span{font-size:12px;font-weight:700;color:var(--navy);background:#FFE58A;border-radius:6px;padding:2px 7px}
+.who{display:flex;align-items:center;gap:6px;color:#C9D4EC;font-size:14px}
+.who button{background:transparent;border:1px solid #3A5590;color:#fff;border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer}
+</style>
+<header><div class="in hd">
+<a class="logo" href="#list"><b>hjstock</b><span>관리자</span></a>
+<div class="who" id="who" hidden>김현진 <button id="logout">로그아웃</button></div>
+</div></header>
+
+<!-- 로그인 -->
+<style>
+.login{padding-top:48px;padding-bottom:48px}
+.login h1{margin:0 0 6px;font-size:28px;font-weight:900}
+.login p{margin:0 0 22px;color:var(--sub)}
+.f{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.f label{font-size:15px;font-weight:700}
+.f small{font-size:13px;color:var(--mute)}
+.inp{width:100%;min-height:50px;border:1px solid #C9D3E6;border-radius:12px;padding:12px 14px;font-size:16px;background:#fff}
+textarea.inp{line-height:1.7;resize:vertical}
+.inp:focus{border-color:var(--blue);outline:0;box-shadow:0 0 0 3px #D6E3FD}
+.err{color:var(--red);font-size:14px;margin:-6px 0 12px}
+</style>
+<main id="v-login" hidden><div class="in login">
+<h1>관리자 로그인</h1>
+<p>추천 앱 관리자와 같은 계정으로 로그인하세요.</p>
+<form id="loginForm" novalidate>
+<div class="f"><label for="em">이메일</label><input class="inp" id="em" type="email" autocomplete="username" placeholder="hjfly@hanmail.net"></div>
+<div class="f"><label for="pw">비밀번호</label><input class="inp" id="pw" type="password" autocomplete="current-password"></div>
+<div class="err" id="loginErr" hidden>이메일과 비밀번호를 넣어 주세요.</div>
+<button class="btn pri" style="width:100%" type="submit" id="loginBtn">로그인</button>
+</form>
+</div></main>
+
+<!-- 내 글 목록 -->
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:24px 0 14px}
+.top h1{margin:0;font-size:24px;font-weight:900}
+.top span{font-size:14px;color:var(--mute)}
+.rows{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:40px}
+.row{display:flex;align-items:center;gap:10px;padding:14px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .t{flex:1;display:flex;flex-direction:column;gap:3px}
+.row .t b{font-size:16px;font-weight:500;line-height:1.45}
+.row .m{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+.tag{font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px;background:#E7EEFC;color:var(--blue)}
+.tag.mk{background:#FDECEC;color:var(--red)}
+.nopdf{color:#B07A00}
+.row .a{flex:none;display:flex;gap:6px}
+.row .a button{min-height:40px;padding:6px 12px;font-size:14px;border-radius:10px}
+.empty{padding:36px 10px;text-align:center;color:var(--mute)}
+</style>
+<main id="v-list" hidden><div class="in">
+<div class="top"><div><h1>자료실 글 관리</h1><span id="cnt"></span> · <a href="/#library" target="_blank" rel="noopener" style="font-size:14px">홈페이지에서 보기</a></div><a class="btn sky" href="#write">+ 새 글 쓰기</a></div>
+<div class="rows" id="rows"></div>
+</div></main>
+
+<!-- 글쓰기 / 수정 -->
+<style>
+.wr{padding-top:20px;padding-bottom:48px}
+.wr h1{margin:0 0 18px;font-size:24px;font-weight:900}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{min-height:48px;border:1px solid #C9D3E6;background:#fff;border-radius:12px;font-size:16px;cursor:pointer}
+.seg button.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.file{display:flex;align-items:center;gap:12px;border:1.5px dashed #AFC0E0;border-radius:12px;padding:14px;background:#fff;cursor:pointer}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.file .ic{flex:none;width:44px;height:44px;border-radius:10px;background:#FDECEC;color:var(--red);display:grid;place-items:center;font-size:12px;font-weight:900}
+.file b{display:block;font-size:15px}
+.file span{font-size:13px;color:var(--mute)}
+.file.has{border-style:solid;border-color:#9CC0FF;background:#F3F7FF}
+.help{font-size:13px;color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;line-height:1.7}
+.help code{background:#EEF3FC;border-radius:4px;padding:1px 5px;font-family:inherit;font-weight:700;color:var(--blue)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.acts .btn{flex:1 1 140px}
+@media(min-width:620px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}}
+</style>
+<main id="v-write" hidden><div class="in wr">
+<h1 id="wTitle">새 글 쓰기</h1>
+<form id="wForm" novalidate>
+<div class="f"><label>분류</label><div class="seg" id="seg"><button type="button" data-c="market">주식 시황</button><button type="button" data-c="study">매매 공부</button></div></div>
+<div class="two">
+<div class="f"><label for="wDate">날짜</label><input class="inp" id="wDate" type="date"></div>
+<div class="f"><label for="wYt">유튜브 링크 <small>(선택)</small></label><input class="inp" id="wYt" type="url" inputmode="url" placeholder="https://youtu.be/..."></div>
+</div>
+<div class="f"><label for="wT">제목</label><input class="inp" id="wT" placeholder="예: 거래량으로 가려내는 진짜 돌파와 가짜 돌파"><small id="tHint"></small></div>
+<div class="f"><label for="wS">핵심 요약</label><textarea class="inp" id="wS" rows="4" placeholder="한 줄에 하나씩 적어 주세요 (3줄 정도)"></textarea></div>
+<div class="f"><label for="wB">본문</label><textarea class="inp" id="wB" rows="10" placeholder="정리한 내용을 붙여 넣어 주세요"></textarea>
+<div class="help">줄 맨 앞에 <code>##</code>를 붙이면 소제목, <code>-</code>를 붙이면 점 목록이 돼요.<br>예) <code>## 1. 진짜 돌파의 신호</code> · <code>- 거래량이 평소보다 많다</code></div></div>
+<div class="f"><label>PDF 파일 <small>(선택 · 없으면 PDF 버튼이 숨겨져요)</small></label>
+<label class="file" id="fileBox"><input type="file" id="wF" accept="application/pdf"><span class="ic">PDF</span><div><b id="fName">PDF 파일 고르기</b><span id="fInfo">휴대폰 파일이나 카톡으로 받은 PDF를 고를 수 있어요</span></div></label>
+<button type="button" class="btn line" id="fClear" hidden style="align-self:flex-start;min-height:40px;font-size:14px">PDF 빼기</button></div>
+<div class="err" id="wErr" hidden></div>
+<div class="acts">
+<a class="btn line" href="#list">취소</a>
+<button class="btn sky" type="submit" id="wSubmit">올리기</button>
+</div>
+</form>
+</div></main>
+
+<!-- 알림 / 삭제 확인 -->
+<style>
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;font-size:15px;padding:12px 18px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;width:max-content;max-width:90vw;text-align:center;z-index:9}
+.toast.show{opacity:1}
+.dim{position:fixed;inset:0;background:rgba(7,18,48,.55);display:grid;place-items:center;padding:20px;z-index:8}
+.dlg{background:#fff;border-radius:16px;padding:22px;max-width:360px;width:100%}
+.dlg h2{margin:0 0 6px;font-size:19px}
+.dlg p{margin:0 0 16px;color:var(--sub);font-size:15px}
+.dlg .acts .btn{flex:1}
+</style>
+<div class="dim" id="dim" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dT">
+<h2 id="dT">이 글을 지울까요?</h2><p id="dP"></p>
+<div class="acts"><button class="btn line" id="dNo">취소</button><button class="btn danger" id="dYes">삭제</button></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const SB_URL = 'https://tvdnosgxsncyqeneuzmu.supabase.co';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR2ZG5vc2d4c25jeXFlbmV1em11Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA1ODM4MDMsImV4cCI6MjEwNjE1OTgwM30.xIRxrDxkNQK4zWVhTXqCnIACqc8FKz7E-DbF7wWNmFM';
+const sb = supabase.createClient(SB_URL, SB_KEY, {auth: {storageKey: 'hjstock-site-admin'}});
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); };
+
+let loggedIn = false, posts = [], editing = null, cat = 'market';
+let newFile = null, keepPdf = null; // keepPdf: {path,name} of the post being edited, or null if removed
+let busy = false;
+
+let tt;
+function toast(m){ const el = $('toast'); el.textContent = m; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 2800); }
+
+async function checkAdmin(){
+  const { data, error } = await sb.rpc('is_site_admin');
+  return !error && data === true;
+}
+
+async function loadPosts(){
+  const { data, error } = await sb.from('library_posts').select('*').order('post_date', {ascending:false}).order('id', {ascending:false});
+  if (error) { toast('글 목록을 불러오지 못했어요'); posts = []; } else posts = data;
+}
+
+function renderList(){
+  $('cnt').textContent = '올린 글 ' + posts.length + '개';
+  $('rows').innerHTML = posts.length ? posts.map(p =>
+    '<div class="row"><div class="t"><div class="m"><span class="tag' + (p.category==='market'?' mk':'') + '">' + (p.category==='market'?'주식 시황':'매매 공부') + '</span>' + esc(p.post_date.replace(/-/g,'.')) + (p.pdf_path ? ' · PDF 있음' : ' · <span class="nopdf">PDF 없음</span>') + '</div><b>' + esc(p.title) + '</b></div>'
+    + '<div class="a"><button class="btn line" data-e="' + p.id + '">수정</button><button class="btn danger" data-d="' + p.id + '">삭제</button></div></div>'
+  ).join('') : '<div class="empty">아직 올린 글이 없어요. 오른쪽 위 ‘새 글 쓰기’를 눌러 주세요.</div>';
+}
+
+function setCat(c){
+  cat = c;
+  document.querySelectorAll('#seg button').forEach(b => b.classList.toggle('on', b.dataset.c === c));
+  titleHint();
+}
+function titleHint(){
+  const d = $('wDate').value;
+  if (cat === 'market' && d) {
+    const [, m, day] = d.split('-');
+    const t = '[' + Number(m) + '월 ' + Number(day) + '일 주식시황] 요점 정리';
+    $('tHint').innerHTML = '추천 제목: <a href="#" id="useT">' + esc(t) + '</a> (누르면 채워져요)';
+    $('useT').onclick = e => { e.preventDefault(); $('wT').value = t; };
+  } else $('tHint').textContent = '';
+}
+function showFile(){
+  const name = newFile ? newFile.name : (keepPdf ? keepPdf.name : '');
+  $('fileBox').classList.toggle('has', !!name);
+  $('fName').textContent = name || 'PDF 파일 고르기';
+  $('fInfo').textContent = newFile ? (newFile.size/1024/1024).toFixed(1) + 'MB · 누르면 다른 파일로 바꿔요' : (name ? '지금 올라가 있는 PDF · 누르면 다른 파일로 바꿔요' : '휴대폰 파일이나 카톡으로 받은 PDF를 고를 수 있어요');
+  $('fClear').hidden = !name;
+}
+function openWrite(p){
+  editing = p ? p.id : null;
+  $('wTitle').textContent = p ? '글 수정' : '새 글 쓰기';
+  $('wSubmit').textContent = p ? '수정 저장' : '올리기';
+  $('wDate').value = p ? p.post_date : today();
+  $('wT').value = p ? p.title : '';
+  $('wYt').value = p ? (p.youtube_url || '') : '';
+  $('wS').value = p ? (p.summary || '') : '';
+  $('wB').value = p ? (p.body || '') : '';
+  $('wF').value = '';
+  newFile = null; keepPdf = p && p.pdf_path ? {path:p.pdf_path, name:p.pdf_name} : null;
+  showFile();
+  $('wErr').hidden = true;
+  setCat(p ? p.category : 'market');
+}
+
+async function route(){
+  let h = (location.hash || '#list').slice(1);
+  if (!loggedIn) h = 'login';
+  else if (h === 'login') h = 'list';
+  let v = /^edit-\d+$/.test(h) ? 'write' : h;
+  if (!['login','list','write'].includes(v)) v = 'list';
+  ['login','list','write'].forEach(x => $('v-' + x).hidden = x !== v);
+  $('who').hidden = !loggedIn;
+  if (v === 'list') renderList();
+  if (v === 'write') {
+    const p = h.startsWith('edit-') ? posts.find(x => x.id === Number(h.slice(5))) : null;
+    if (h.startsWith('edit-') && !p) { location.hash = '#list'; return; }
+    openWrite(p);
+  }
+  window.scrollTo(0, 0);
+}
+
+async function afterLogin(){
+  if (!(await checkAdmin())) {
+    await sb.auth.signOut();
+    loggedIn = false;
+    $('loginErr').textContent = '이 계정은 자료실 관리자 권한이 없어요.'; $('loginErr').hidden = false;
+    route(); return;
+  }
+  loggedIn = true;
+  $('who').firstChild.textContent = '김현진 ';
+  await loadPosts();
+  if (!location.hash || location.hash === '#login') location.hash = '#list'; else route();
+}
+
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = $('em').value.trim(), pw = $('pw').value;
+  if (!email || !pw) { $('loginErr').textContent = '이메일과 비밀번호를 넣어 주세요.'; $('loginErr').hidden = false; return; }
+  $('loginBtn').disabled = true; $('loginBtn').textContent = '확인 중…';
+  const { error } = await sb.auth.signInWithPassword({email, password: pw});
+  $('loginBtn').disabled = false; $('loginBtn').textContent = '로그인';
+  if (error) { $('loginErr').textContent = '이메일 또는 비밀번호가 맞지 않아요.'; $('loginErr').hidden = false; return; }
+  $('loginErr').hidden = true; $('pw').value = '';
+  afterLogin();
+});
+$('logout').addEventListener('click', async () => { await sb.auth.signOut(); loggedIn = false; posts = []; location.hash = '#login'; route(); });
+$('seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setCat(b.dataset.c); });
+$('wDate').addEventListener('change', titleHint);
+$('wF').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const isPdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
+  if (!isPdf) { toast('PDF 파일만 올릴 수 있어요'); e.target.value = ''; return; }
+  if (f.size > 20 * 1024 * 1024) { toast('20MB보다 큰 파일은 올릴 수 없어요'); e.target.value = ''; return; }
+  newFile = f; showFile();
+});
+$('fClear').addEventListener('click', () => { newFile = null; keepPdf = null; $('wF').value = ''; showFile(); });
+
+function newPath(){
+  const d = new Date();
+  return d.getFullYear() + '/' + pad(d.getMonth()+1) + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.pdf';
+}
+
+$('wForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (busy) return;
+  const title = $('wT').value.trim();
+  const yt = $('wYt').value.trim();
+  const err = m => { $('wErr').textContent = m; $('wErr').hidden = false; };
+  if (!title) { err('제목을 넣어 주세요.'); $('wT').focus(); return; }
+  if (yt && !/^https:\/\//i.test(yt)) { err('유튜브 링크는 https:// 로 시작해야 해요.'); $('wYt').focus(); return; }
+  $('wErr').hidden = true;
+  busy = true; $('wSubmit').disabled = true; $('wSubmit').textContent = newFile ? 'PDF 올리는 중…' : '저장 중…';
+  const old = editing ? posts.find(p => p.id === editing) : null;
+  let pdf_path = keepPdf ? keepPdf.path : null, pdf_name = keepPdf ? keepPdf.name : null, uploaded = null;
+  try {
+    if (newFile) {
+      uploaded = newPath();
+      const { error } = await sb.storage.from('library').upload(uploaded, newFile, {contentType: 'application/pdf', upsert: false});
+      if (error) throw new Error('PDF를 올리지 못했어요');
+      pdf_path = uploaded; pdf_name = newFile.name;
+    }
+    const row = {category: cat, post_date: $('wDate').value || today(), title, youtube_url: yt || null, summary: $('wS').value.trim() || null, body: $('wB').value.trim() || null, pdf_path, pdf_name};
+    const q = editing ? sb.from('library_posts').update(row).eq('id', editing) : sb.from('library_posts').insert(row);
+    const { error } = await q;
+    if (error) throw new Error('글을 저장하지 못했어요');
+    if (old && old.pdf_path && old.pdf_path !== pdf_path) await sb.storage.from('library').remove([old.pdf_path]);
+    await loadPosts();
+    toast(editing ? '수정했어요. 홈페이지에도 바로 바뀌어요' : '올렸어요! 홈페이지 자료실에 바로 보여요');
+    location.hash = '#list';
+  } catch (ex) {
+    if (uploaded) await sb.storage.from('library').remove([uploaded]);
+    err(ex.message + '. 인터넷 연결을 확인하고 다시 눌러 주세요.');
+  } finally {
+    busy = false; $('wSubmit').disabled = false; $('wSubmit').textContent = editing ? '수정 저장' : '올리기';
+  }
+});
+
+let delId = null;
+$('rows').addEventListener('click', e => {
+  const ed = e.target.closest('[data-e]'), dl = e.target.closest('[data-d]');
+  if (ed) location.hash = '#edit-' + ed.dataset.e;
+  if (dl) { delId = Number(dl.dataset.d); $('dP').textContent = '‘' + posts.find(p => p.id === delId).title + '’ 글과 PDF가 홈페이지에서 사라져요.'; $('dim').hidden = false; $('dNo').focus(); }
+});
+$('dNo').addEventListener('click', () => { $('dim').hidden = true; });
+$('dYes').addEventListener('click', async () => {
+  const p = posts.find(x => x.id === delId); $('dim').hidden = true;
+  const { error } = await sb.from('library_posts').delete().eq('id', delId);
+  if (error) { toast('삭제하지 못했어요. 다시 해 주세요'); return; }
+  if (p && p.pdf_path) await sb.storage.from('library').remove([p.pdf_path]);
+  await loadPosts(); renderList(); toast('삭제했어요');
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('dim').hidden = true; });
+window.addEventListener('hashchange', route);
+
+(async () => {
+  const { data } = await sb.auth.getSession();
+  if (data.session) await afterLogin(); else route();
+})();
+}
+</script>
+</body>
+</html>
