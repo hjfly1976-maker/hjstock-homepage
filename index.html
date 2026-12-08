@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>hjstock | 대표가 직접 고른 종목</title>
-<meta name="description" content="hjstock 추천 앱과 매매 공부 자료실을 한곳에서 보세요.">
+<meta name="description" content="hjstock 추천 앱과 주식 자료실을 한곳에서 보세요.">
 <meta name="theme-color" content="#0B1B3A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1B3A'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='900' font-size='28' fill='white' text-anchor='middle'%3Ehj%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -69,12 +69,12 @@ header{background:var(--navy);position:sticky;top:0;z-index:5;border-bottom:1px 
 </div></section>
 
 <div class="in"><nav class="grid" aria-label="메뉴">
-<a class="card" href="#study">
-<span class="ic" style="background:#E7EEFC"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F5BE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
-<b>매매 공부</b><span id="c-study">매매법 · 차트 공부</span></a>
+<a class="card" href="https://www.youtube.com/@hjstock" target="_blank" rel="noopener">
+<span class="ic" style="background:#FDECEC"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#E62117" d="M23 7.5a3 3 0 0 0-2.1-2.1C19 5 12 5 12 5s-7 0-8.9.4A3 3 0 0 0 1 7.5 31 31 0 0 0 .6 12 31 31 0 0 0 1 16.5a3 3 0 0 0 2.1 2.1C5 19 12 19 12 19s7 0 8.9-.4a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.5 31 31 0 0 0-.4-4.5z"/><path fill="#fff" d="M9.8 15.3 15.5 12 9.8 8.7z"/></svg></span>
+<b>hjstock 유튜브 채널</b><span>매매 공부 영상 보기 · 구독</span></a>
 <a class="card" href="#library">
 <span class="ic" style="background:#E6F5EE"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C8A5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/></svg></span>
-<b>자료실</b><span id="c-lib">PDF 내려받기</span></a>
+<b>주식 자료실</b><span id="c-lib">PDF 내려받기</span></a>
 <a class="card" href="#about">
 <span class="ic" style="background:#F1ECFB"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6B47C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg></span>
 <b>hjstock 소개</b><span>투자경력 28년 · 대표 이력</span></a>
@@ -113,13 +113,14 @@ header{background:var(--navy);position:sticky;top:0;z-index:5;border-bottom:1px 
 .count{font-size:14px;color:var(--mute);margin:4px 2px 0}
 .day{margin:18px 2px 8px;font-size:14px;font-weight:700;color:var(--mute)}
 .rows{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.row{display:flex;align-items:center;gap:10px;padding:14px 14px;border-top:1px solid var(--line)}
+.row{display:flex;flex-direction:column;gap:10px;padding:14px;border-top:1px solid var(--line)}
 .row:first-child{border-top:0}
-.row a.t{flex:1;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:3px}
-.row a.t b{font-size:16px;font-weight:500;line-height:1.45}
-.tag{align-self:flex-start;font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px;background:#E7EEFC;color:var(--blue)}
-.tag.mk{background:#FDECEC;color:var(--red)}
-.pdf{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;border:1px solid #D5DCEA;background:#fff;color:var(--navy);cursor:pointer;text-decoration:none}
+.row a.t{text-decoration:none;color:var(--ink)}
+.row a.t b{font-size:16px;font-weight:500;line-height:1.5}
+.row .acts{display:flex;flex-wrap:wrap;gap:8px}
+.row .acts a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:10px;font-size:14px;font-weight:700;text-decoration:none;border:1px solid #C9D3E6;background:#fff;color:var(--navy)}
+.row .acts a.open{background:var(--navy);border-color:var(--navy);color:#fff}
+.row .acts a.yt{color:#C8343A;border-color:#F1C6C8}
 .more{display:block;width:100%;margin-top:14px}
 .empty{padding:40px 10px;text-align:center;color:var(--mute)}
 .sample{font-size:13px;color:#8A6A00;background:#FFF6D9;border:1px solid #F0DFA6;border-radius:10px;padding:8px 12px;margin-bottom:12px}
@@ -127,8 +128,8 @@ header{background:var(--navy);position:sticky;top:0;z-index:5;border-bottom:1px 
 <main id="v-library" hidden>
 <section class="sub"><div class="in">
 <a class="back" href="#home">← 홈</a>
-<h2 id="libTitle">자료실</h2>
-<p id="libDesc">유튜브 영상으로 다룬 매매법과 차트 공부를 글과 PDF로 정리했습니다.</p>
+<h2 id="libTitle">주식 자료실</h2>
+<p id="libDesc">유튜브 영상으로 다룬 매매법과 차트 공부를 PDF로 정리했습니다. 바로 열어 보거나 내려받으세요.</p>
 </div></section>
 <div class="in page">
 <div class="tools">
@@ -140,26 +141,6 @@ header{background:var(--navy);position:sticky;top:0;z-index:5;border-bottom:1px 
 </div>
 </main>
 
-<!-- 글 보기 -->
-<style>
-.art h1{margin:8px 0 14px;font-size:clamp(23px,5vw,30px);line-height:1.35;font-weight:900;letter-spacing:-.5px}
-.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
-.sum{background:#EEF3FC;border-left:5px solid var(--blue);border-radius:10px;padding:16px 18px;margin:16px 0 6px}
-.sum b{color:var(--blue);font-size:15px}
-.sum ol{margin:6px 0 0;padding-left:20px}
-.sum li,.art .body li,.art .body p{font-size:16.5px;line-height:1.85;color:#2A3756}
-.art .body h2{font-size:20px;margin:26px 0 6px}
-.art .body ul{padding-left:20px;margin:0}
-.acts{display:flex;flex-wrap:wrap;gap:8px}
-.dl{margin-top:26px;padding:20px;border-radius:14px;background:var(--navy);color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-.dl strong{display:block;font-size:17px}
-.dl span{font-size:14px;color:#C9D4EC}
-.disc{margin-top:18px;font-size:13px;line-height:1.7;color:var(--mute)}
-</style>
-<main id="v-post" hidden>
-<section class="sub"><div class="in"><a class="back" id="postBack" href="#library">← 목록</a></div></section>
-<div class="in page"><article class="box art" id="post"></article></div>
-</main>
 
 <!-- hjstock 소개 -->
 <main id="v-about" hidden>
@@ -201,7 +182,7 @@ header{background:var(--navy);position:sticky;top:0;z-index:5;border-bottom:1px 
 <div class="pr"><div><small>매매 방식</small><b>데이트레이딩</b></div><div><small>판단 근거</small><b>기술적 분석</b></div><div><small>최우선 원칙</small><b>리스크 관리</b></div></div>
 <div class="box"><h3>실시간 종목 추천</h3><p>종목명과 매수·매도·관망 의견, 짧은 코멘트를 메신저처럼 바로 전달합니다. 가장 최근 추천에는 new 표시가 붙습니다.</p></div>
 <div class="box"><h3>푸시 알림</h3><p>앱을 꺼둬도 새 추천이 올라오면 휴대폰으로 알림이 갑니다. 장중에 화면을 계속 지켜보지 않아도 됩니다.</p></div>
-<div class="box"><h3>매매 공부 자료실</h3><p>유튜브 영상으로 다룬 매매법과 차트 공부를 글과 PDF로 정리해 올립니다. <a href="#library">자료실 가기 →</a></p></div>
+<div class="box"><h3>주식 자료실</h3><p>유튜브 영상으로 다룬 매매법과 차트 공부를 PDF로 정리해 올립니다. <a href="#library">주식 자료실 가기 →</a></p></div>
 </div>
 </main>
 
@@ -253,7 +234,9 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const PAGE = 20;
 const dot = d => String(d).replace(/-/g, '.');
-const pdfUrl = p => SB_URL + '/storage/v1/object/public/library/' + p.pdf_path.split('/').map(encodeURIComponent).join('/') + '?download=' + encodeURIComponent(p.pdf_name || 'hjstock.pdf');
+const pdfBase = p => SB_URL + '/storage/v1/object/public/library/' + p.pdf_path.split('/').map(encodeURIComponent).join('/');
+const pdfOpen = p => pdfBase(p);
+const pdfDown = p => pdfBase(p) + '?download=' + encodeURIComponent(p.pdf_name || (p.title + '.pdf'));
 const safeUrl = u => /^https:\/\//i.test(u || '') ? u : '';
 
 let posts = null, loadErr = false;
@@ -266,19 +249,19 @@ async function api(path) {
 }
 async function loadPosts() {
   try {
-    posts = await api('library_posts?select=id,category,post_date,title,pdf_path,pdf_name&order=post_date.desc,id.desc&limit=5000');
+    posts = await api('library_posts?select=id,post_date,title,youtube_url,pdf_path,pdf_name&order=post_date.desc,id.desc&limit=5000');
   } catch (e) { posts = []; loadErr = true; }
   homeCards();
   const h = (location.hash || '').slice(1);
-  if (libRoutes.includes(h)) renderList();
+  renderList();
 }
 
 function homeCards() {
   $('c-lib').textContent = posts.length ? '글 ' + posts.length + '개 · PDF 받기' : 'PDF 내려받기';
-  $('c-study').textContent = posts.length ? posts[0].title : '매매법 · 차트 공부';
 }
 
-const dlIcon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>';
+const openIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const dlIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>';
 
 function renderList() {
   if (posts === null) { $('list').innerHTML = '<div class="empty">글을 불러오는 중이에요…</div>'; $('count').textContent = ''; $('more').hidden = true; return; }
@@ -294,8 +277,13 @@ function renderList() {
       html += '<div class="day">' + Number(mo) + '월 ' + Number(d) + '일</div><div class="rows">';
       curDay = p.post_date; open = true;
     }
-    html += '<div class="row"><a class="t" href="#post-' + p.id + '"><b>' + esc(p.title) + '</b></a>'
-      + (p.pdf_path ? '<a class="pdf" href="' + esc(pdfUrl(p)) + '" aria-label="PDF 받기">' + dlIcon + '</a>' : '') + '</div>';
+    const yt = safeUrl(p.youtube_url);
+    html += '<div class="row">'
+      + (p.pdf_path ? '<a class="t" href="' + esc(pdfOpen(p)) + '" target="_blank" rel="noopener"><b>' + esc(p.title) + '</b></a>' : '<span class="t"><b>' + esc(p.title) + '</b></span>')
+      + '<div class="acts">'
+      + (p.pdf_path ? '<a class="open" href="' + esc(pdfOpen(p)) + '" target="_blank" rel="noopener">' + openIcon + 'PDF 열기</a><a href="' + esc(pdfDown(p)) + '">' + dlIcon + '내려받기</a>' : '')
+      + (yt ? '<a class="yt" href="' + esc(yt) + '" target="_blank" rel="noopener">▶ 영상</a>' : '')
+      + '</div></div>';
   }
   if (open) html += '</div>';
   const none = posts.length ? '찾는 글이 없어요. 다른 단어로 찾아보세요.' : '아직 올라온 글이 없어요. 곧 채워질 예정이에요.';
@@ -303,56 +291,21 @@ function renderList() {
   $('more').hidden = items.length <= shown;
 }
 
-function bodyHtml(t) {
-  if (!t) return '';
-  let out = '', list = false, para = [];
-  const flush = () => { if (para.length) { out += '<p>' + para.join('<br>') + '</p>'; para = []; } };
-  for (const raw of t.split(/\r?\n/)) {
-    const line = raw.trim();
-    if (/^-\s+/.test(line)) { flush(); if (!list) { out += '<ul>'; list = true; } out += '<li>' + esc(line.replace(/^-\s+/, '')) + '</li>'; continue; }
-    if (list) { out += '</ul>'; list = false; }
-    if (/^##\s*/.test(line)) { flush(); out += '<h2>' + esc(line.replace(/^##\s*/, '')) + '</h2>'; }
-    else if (!line) flush();
-    else para.push(esc(line));
-  }
-  flush(); if (list) out += '</ul>';
-  return out;
-}
 
-async function renderPost(id) {
-  $('postBack').href = '#' + lastList;
-  $('post').innerHTML = '<div class="empty">글을 불러오는 중이에요…</div>';
-  let p;
-  try { [p] = await api('library_posts?select=*&id=eq.' + Number(id)); } catch (e) {}
-  if (!p) { $('post').innerHTML = '<div class="empty">글을 찾을 수 없어요. <a href="#library">자료실로 가기</a></div>'; return; }
-  const yt = safeUrl(p.youtube_url);
-  const sum = (p.summary || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
-  $('post').innerHTML = '<div class="meta"><span>' + esc(dot(p.post_date)) + '</span><span>· 대표 김현진</span></div>'
-    + '<h1>' + esc(p.title) + '</h1>'
-    + ((yt || p.pdf_path) ? '<div class="acts">' + (yt ? '<a class="btn line" href="' + esc(yt) + '" target="_blank" rel="noopener">▶ 유튜브 영상 보기</a>' : '') + (p.pdf_path ? '<a class="btn line" href="' + esc(pdfUrl(p)) + '">' + dlIcon + 'PDF 받기</a>' : '') + '</div>' : '')
-    + (sum.length ? '<div class="sum"><b>핵심 요약</b><ol>' + sum.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol></div>' : '')
-    + '<div class="body">' + bodyHtml(p.body) + '</div>'
-    + (p.pdf_path ? '<div class="dl"><div><strong>이 글을 PDF로 저장하기</strong><span>인쇄하거나 휴대폰에 저장해 두고 보세요</span></div><a class="btn sky" href="' + esc(pdfUrl(p)) + '">' + dlIcon + 'PDF 내려받기</a></div>' : '')
-    + '<p class="disc">이 자료는 유튜브 영상의 핵심 내용을 정리한 참고 자료이며, 특정 종목의 매수·매도를 권유하거나 수익을 보장하지 않습니다. 투자 결정과 그 결과에 대한 책임은 투자자 본인에게 있습니다.</p>';
-  document.title = p.title + ' | hjstock';
-}
 
 const libRoutes = ['library','market','study'];
 
 function route() {
   const h = (location.hash || '#home').slice(1);
-  const views = ['home','library','post','about','how','contact'];
+  const views = ['home','library','about','how','contact'];
   let v = h;
-  if (/^post-\d+$/.test(h)) v = 'post';
-  else if (libRoutes.includes(h)) v = 'library';
+  if (/^post-\d+$/.test(h) || libRoutes.includes(h)) v = 'library';
   else if (!views.includes(h)) v = 'home';
   views.forEach(x => $('v-' + x).hidden = x !== v);
-  if (v !== 'post') document.title = 'hjstock | 대표가 직접 고른 종목';
-  if (libRoutes.includes(h)) {
+  if (v === 'library') {
     lastList = 'library'; shown = PAGE; q = ''; $('q').value = '';
     renderList();
   }
-  if (v === 'post') renderPost(h.slice(5));
   window.scrollTo(0, 0);
 }
 
