@@ -315,6 +315,20 @@ $('more').addEventListener('click', () => { shown += PAGE; renderList(); });
 window.addEventListener('hashchange', route);
 route();
 loadPosts();
+
+// 방문 기록: 브라우저마다 무작위 번호 하나만 남겨요 (이름·IP 등 개인정보 없음)
+(function recordVisit(){
+  let id = null;
+  try {
+    id = localStorage.getItem('hj_vid');
+    if (!id) {
+      id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2, 12));
+      localStorage.setItem('hj_vid', id);
+    }
+  } catch (e) { id = null; }
+  if (!id) return;
+  fetch(SB_URL + '/rest/v1/rpc/record_site_visit', {method: 'POST', headers: Object.assign({'Content-Type': 'application/json'}, H), body: JSON.stringify({p_visitor: id}), keepalive: true}).catch(() => {});
+})();
 }
 </script>
 </body>
